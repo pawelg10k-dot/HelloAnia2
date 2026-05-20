@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Rejestracja użytkownika</title>
+</head>
+<body>
+
+  <div id="response"></div>
+
+  <h2>Rejestracja</h2>
+  <label for="username">Username:</label><br>
+  <input type="text" id="username" name="username"><br><br>
+
+  <label for="password">Hasło:</label><br>
+  <input type="password" id="password" name="password"><br><br>
+
+  <button id="send-btn">Send</button>
+
+  <script>
+    document.getElementById('send-btn').addEventListener('click', async () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const responseDiv = document.getElementById('response');
+
+      if (!username || !password) {
+        responseDiv.textContent = 'Błąd: Wypełnij oba pola.';
+        return;
+      }
+
+      try {
+        const res = await fetch('/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        responseDiv.textContent = data.message || data.error || JSON.stringify(data);
+      } catch (err) {
+        responseDiv.textContent = 'Błąd sieci: ' + err.message;
+      }
+    });
+  </script>
+
+</body>
+</html>

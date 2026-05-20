@@ -1,0 +1,17 @@
+services:
+    db:
+        image: mysql:8.0
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: roothaslo
+            MYSQL_DATABASE: baza
+            MYSQL_USER: user
+            MYSQL_PASSWORD: haslo
+        ports:
+            - '3306:3306'
+        volumes:
+            - db_data:/var/lib/mysql
+            - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+    db_data:
